@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""build_fig3_data.py -- write the Simulation 1 data of Figure 3(c) into fig3_selfreference.tex.
+r"""build_fig3_data.py -- write the Simulation 1 data of Figure 3(c) into fig3_selfreference.tex.
 
 Reads sim1_adversary_results.csv (columns checker, T, checker_cost_steps, correct, ...)
 and replaces the two AUTO-GENERATED blocks of fig3_selfreference.tex:
@@ -13,7 +13,7 @@ No plotted number is typed by hand.  Before writing, the script checks the claim
 the figure makes (panel title and shaded region) against every row of the CSV and stops
 with an error if any claim would be false.
 
-Usage (from figures_v14/):
+Usage (from figures/):
     python build_fig3_data.py
     python build_fig3_data.py --csv data/sim1_adversary_results.csv --tex fig3_selfreference.tex
 Standard library only.  Idempotent.

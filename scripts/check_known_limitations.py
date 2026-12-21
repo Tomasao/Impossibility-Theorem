@@ -19,10 +19,10 @@ def main():
     cases = [('syntactic_no_bad',alias),('no_loops_no_bad',alias),
              ('bad_only_in_dead_code_after_return',unrelated_return)]
     results=[]
-    with tempfile.TemporaryDirectory(prefix='v14-limitations-') as tmp:
+    with tempfile.TemporaryDirectory(prefix='limitations-') as tmp:
         path=Path(tmp)/'sim1_diagonal_gatekeeper.py'
         shutil.copyfile(ROOT/'reproducibility'/path.name,path)
-        spec=importlib.util.spec_from_file_location('v14_env',path)
+        spec=importlib.util.spec_from_file_location('step_env',path)
         module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
         for name,program in cases:
             certified,_=module.run_checker(certifiers[name],program,0)

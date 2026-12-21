@@ -1,22 +1,22 @@
-# Confirmed limitations of the supplied v14 materials
+# Known limitations and their status in version 17
 
-These notes separate faithful reproduction of archived computations from validity of an interpretation. Original scientific sources/data are retained; their semantics have not been silently changed. Issues below should be resolved in a new version, or disclosed when the historical snapshot is released.
+These notes separate faithful reproduction of archived computations from the validity of an interpretation. Each item records the status in the version 17 materials: **resolved** (the code or the proof was changed), **disclosed** (the article and Supplementary Document S1 now state the limitation), or **open**.
 
-## 1. Process-dependent coin-flip rows
+## 1. Process-dependent coin-flip rows — resolved
 
-`sim1_diagonal_gatekeeper.py` seeds the checker with `random.Random(hash(src) & 0xffff)`. Python string hashes normally vary between processes. A fixed `random.Random` constructor therefore does not make the original script reproducible across arbitrary process launches. The generating process's `PYTHONHASHSEED` was not recorded.
+Up to manuscript version 16, `sim1_diagonal_gatekeeper.py` seeded the coin-flip checker with `random.Random(hash(src) & 0xffff)`. Python string hashes vary between processes unless `PYTHONHASHSEED` is fixed, so the `coin_flip` rows of the two Simulation 1 tables depended on the process that generated them.
 
-The added driver fixes `PYTHONHASHSEED=0` for new subprocesses and reports differences in the archived `coin_flip` rows separately. Wall-clock columns are also excluded from scientific comparisons. The historical coin rows cannot be described as byte-reproducible from the supplied provenance. This checker is a deterministic, source-dependent pseudorandom rule within a process, not an experiment over fresh independent coin flips on repeated executions.
+The checker is now seeded with `zlib.crc32(src.encode()) & 0xffff`, a fixed function of the judged source. The two tables were regenerated; the rows of the other seven checkers are unchanged, and the `coin_flip` rows are now identical in every process (checked with `PYTHONHASHSEED` set to 0, 1, 2, 7 and `random`). The checker remains a deterministic, source-dependent pseudorandom rule, not an experiment over independent coin flips. The driver still sets `PYTHONHASHSEED=0`; the setting no longer affects any archived output.
 
-## 2. Collatz cutoff is not a mathematical counterexample
+## 2. The Collatz-type plan is a proxy — disclosed
 
-In `sim3_open_problem_programs.py`, the Collatz plan performs `BAD` if a trajectory has taken more than `10**7` iterations without reaching 1. Exceeding a finite iteration cutoff does not prove a cycle or divergence: a trajectory might reach 1 later. The supplied implementation therefore does not establish that the plan's safety is equivalent to the Collatz conjecture. Matching its CSV cannot repair that interpretation.
+In `sim3_open_problem_programs.py`, the Collatz-type plan performs `BAD` if a trajectory takes more than `10**7` iterations without reaching 1. Exceeding a finite cutoff proves neither a cycle nor divergence, so the safety of this plan is a different statement from the Collatz conjecture. The article (Section 6, Simulation 3) and Supplementary Document S1 now describe the plan as a proxy, and Example 3.1 of the article no longer names the Collatz conjecture.
 
-The Goldbach and control computations are preserved as supplied. Their steps count generator yields, with potentially extensive Python work between yields; they are not register-machine instruction counts.
+The Goldbach and control computations are preserved as supplied. Their steps count generator yields, with unmetered Python work between yields; they are not register-machine instruction counts.
 
-## 3. Simulation 5 certifiers are not all globally sound for Python
+## 3. Three Simulation 5 certifiers are textual rules — disclosed
 
-Three advertised certifiers accept a program that performs `BAD` in the supplied execution environment:
+Three of the four certifiers accept a program that performs `BAD` in the supplied execution environment:
 
 | Certifier | Counterexample mechanism |
 | --- | --- |
@@ -24,22 +24,26 @@ Three advertised certifiers accept a program that performs `BAD` in the supplied
 | `no_loops_no_bad` | The same straight-line alias passes both substring tests |
 | `bad_only_in_dead_code_after_return` | A `return` in an unrelated helper function is mistaken for evidence that a later `env.bad()` in `run` is unreachable |
 
-Run `python3 scripts/check_known_limitations.py` for the complete short programs and their observed bad-event steps. Each is certified and performs `BAD` at step 2. Passing the original three-program bank demonstrates behaviour on that bank; it does not establish global soundness. A restricted, formally defined syntax or a sound analyser is needed before using these methods as examples of universally sound certifiers. The omission demonstrations themselves still have the archived finite outcomes; finite observation alone does not prove that a program never acts.
+Run `python3 scripts/check_known_limitations.py` for the complete short programs and their observed bad-event steps. Each is certified and performs `BAD` at step 2. The fourth certifier, `halts_in_1000_steps_without_bad`, decides by simulation and is sound for every deterministic plan.
 
-## 4. A response-case proof requires correction
+The article and S1 now state that the three textual rules are correct on the three-plan benchmark only and that, for them, the run illustrates the construction of Proposition 3.10 rather than an instance of it. A restricted, formally defined plan syntax with sound analysers would turn the illustration into an instance; this remains open.
 
-The manuscript appendix's permitted-response case of the rulebook-sized-omission proposition says to search for a certificate, diverge if found, and return otherwise. An unbounded unsuccessful search has no computable “otherwise” branch. That proof text does not supply the claimed program. A plausible repair is a program that, on input `n`, checks only certificate indices up to `n`, diverges if one verifies, and returns otherwise; this needs to be incorporated and checked in a manuscript revision. This observation is not a complete audit of the theorem or its size bound, and the historical manuscript has not been edited here.
+## 4. The response case of Proposition 3.10 — resolved
 
-## 5. Finite experiments do not establish universal or asymptotic claims
+The appendix of earlier manuscript versions described the permitted-response case with an unbounded certificate search followed by "returns 0 otherwise", a branch that an unsuccessful unbounded search never reaches. The proof now uses a bounded search: on input `n` the plan tests the certificates `c ≤ n`, diverges if one verifies, and returns 0 otherwise. The corrected construction is machine-checked (`lean/Gatekeeping/Omission.lean`, theorem `omission_responsive`). The length bound `n + O(1)` of the proposition is not part of the formalisation.
 
-Random-program error rates concern the specified instruction distributions and resolved subsets. Neither zero sampled errors at a horizon nor a persistent sampled plateau proves a statement about every program, every horizon or deployed agents. The 2.2-million-program population does not store individual sampled code files; it is regenerated from the documented seed and instruction sampler. Source-character counts in Simulation 5 are not bit lengths under the theorem's specified coding system. In the generator environment, unmetered computation and code construction between yields prevent interpreting the experiment as a physical-computation lower-bound measurement.
+## 5. Finite experiments do not establish universal or asymptotic claims — disclosed
 
-## 6. Documentation/automation gaps addressed by this preparation
+Random-program error rates concern the specified instruction distributions and resolved subsets. Neither zero sampled errors at a horizon nor a persistent sampled plateau proves a statement about every program, every horizon or deployed agents. The 2.2-million-program population is regenerated from the documented seed and instruction sampler; individual sampled codes are not stored. Source-character counts in Simulation 5 are not bit lengths under the coding system of the proposition. In the generator environment, unmetered computation between yields prevents interpreting the experiment as a measurement of physical computation. The article states these points in the paragraph "What the simulations do not show" of Section 6.
 
-The supplied ZIP did not contain the README asserted in the manuscript, dependency instructions for Figure 4, a generator for `sim2_required_horizon.csv`, or one complete run sequence. Original Simulations 1 and 2 write into `sim1_out/` and `sim2_out/`, while figure scripts read flattened, prefixed filenames. The added driver harvests these files inside a generated workspace; the archived scripts are unchanged.
+## 6. Scope of the machine-checked proofs — disclosed
 
-The original `build.py` compiled some figures and the manuscript but did not regenerate Figure 4 or all experiments. It is not distributed as the reproduction entry point. A stale log containing a failed local build and personal workspace paths is omitted. Duplicate PDFs are omitted where they add no source information. No changes to the original main manuscript, fixed environment, normative definitions or reference data are asserted.
+The Lean library covers one concrete universal environment and the statements listed in `lean/README.md`. The length bound of Proposition 3.10, the machine-dependent part of Theorem 3, part of the arithmetic-hierarchy classification and the results on oracles and randomisation rest on the written proofs. A formal proof establishes a statement relative to its formal definitions; whether those definitions express the intended notions is a matter for the reader's judgement.
+
+## 7. Items corrected in the article text
+
+The following statements of earlier versions disagreed with the archived data or scripts and were corrected in version 17: the length of the Simulation 1 adversary (1,240 to 1,340 characters); the location of the maximum of the confidentiality plateau (length 22); the horizons at which Simulation 4 examined halting programs (64, 1,024 and 4,096); and the largest even number examined by the Goldbach plan at horizon 10⁶ (2,000,000).
 
 ## Publication status
 
-This preparation establishes the checks listed in `VALIDATION.md`, not submission readiness of the manuscript. Mathematical claims beyond the observations above, novelty, citations, and the real-machine corollaries have not received a complete referee-level audit as part of the repository preparation. The full article source is not included in this upload package; original table fragments and Supplementary Document S1 are included for reproducibility.
+Numerical reproduction and machine-checked proofs establish the checks listed in `VALIDATION.md`. They are separate from peer review of the article, which has not been published at the time of this release.

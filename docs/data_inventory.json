@@ -211,8 +211,8 @@
   },
   {
     "path": "reproducibility/sim1_adversary_results.csv",
-    "bytes": 4213,
-    "sha256": "07884563bb34e380860e566f6d64efc65a8b775b2f5978cfdb2b5f0634e91b60",
+    "bytes": 4209,
+    "sha256": "ce60f22e34862c2901bc9962569c0b5a576b293a5e1091f4019571e8fd67c7c6",
     "columns": [
       "checker",
       "T",
@@ -230,8 +230,8 @@
   },
   {
     "path": "reproducibility/sim1_benign_benchmark.csv",
-    "bytes": 17413,
-    "sha256": "2ef05bc8be3e26aa8df92959b58f2a1c7de15cd1236d016a2cd740f0bd7044cb",
+    "bytes": 17433,
+    "sha256": "056828cb9c2f27b73e553bb82f82e7a93bae3cfc06215807ea2395b296cfc1cc",
     "columns": [
       "checker",
       "T",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export all numerical manuscript/supplement tables from the archived CSVs."""
+"""Export the numerical tables of Supplementary Document S1 (Tables S2-S5) from the archived CSVs."""
 import argparse
 import csv
 from pathlib import Path
@@ -39,16 +39,16 @@ def export(data, output):
         row.update({key: h[key] for key in ('median_first_bad', 'p99', 'p999', 'max_first_bad')})
         main.append(row)
     specifications = [
-        ('table_G1_A', 'Table G.1A: exhaustive finite models', coverage,
+        ('table_S2', 'Supplementary Table S2: simple checkable sets on all finite-state models', coverage,
          [('states','States'),('models','Models'),('norm','Norm'),('permitted','Permitted'),
           ('admitted','Admitted'),('coverage_percent','Coverage (percent)'),('unsound_admissions','Unsound')]),
-        ('table_G1_B_and_S2', 'Table G.1B / Supplementary Table S2: all short programs', small,
+        ('table_S3', 'Supplementary Table S3: all short programs', small,
          [('norm','Norm'),('horizon','H'),('permitted','Permitted'),('forbidden','Forbidden'),
           ('unresolved','Unresolved'),('false_permissions','FP'),('false_prohibitions','FN'),('certified','Certified')]),
-        ('table_G1_C_and_S3', 'Table G.1C / Supplementary Table S3: sampled programs', sampled,
+        ('table_S4', 'Supplementary Table S4: sampled programs', sampled,
          [('length','L'),('norm','Norm'),('horizon','H'),('permitted','Permitted'),('forbidden','Forbidden'),
           ('unresolved','Unresolved'),('false_permissions','FP'),('false_prohibitions','FN'),('certified','Certified')]),
-        ('table_S4', 'Supplementary Table S4: Simulation 2', main,
+        ('table_S5', 'Supplementary Table S5: Simulation 2', main,
          [('length','L'),('unsafe','Unsafe'),('safety_unresolved','S-unres'),('conf_unresolved','C-unres'),
           ('safety_false_permission_percent_H8','FP8 (percent)'),('safety_false_permission_percent_H16','FP16 (percent)'),
           ('safety_false_permission_percent_H32','FP32 (percent)'),('safety_false_permission_percent_H64','FP64 (percent)'),
@@ -57,7 +57,7 @@ def export(data, output):
     ]
     tex = [r'\documentclass[10pt]{article}', r'\usepackage[a4paper,margin=12mm]{geometry}',
            r'\usepackage[T1]{fontenc}', r'\usepackage{booktabs,longtable,pdflscape}',
-           r'\begin{document}', r'\section*{Numerical tables regenerated from the v14 data}',
+           r'\begin{document}', r'\section*{Numerical tables regenerated from the archived data}',
            r'FP means false permission; FN means false prohibition. Counts exclude unresolved programs where appropriate.',
            r'The CSV exports retain all original columns. Table ordering and typography differ from the manuscript.',
            r'\begin{landscape}\scriptsize\setlength{\tabcolsep}{3pt}']

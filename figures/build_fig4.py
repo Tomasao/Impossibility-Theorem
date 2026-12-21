@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""build_fig4.py -- Figure 4 of v14: what bounded tests get wrong on 2.2 M random plans.
+"""build_fig4.py -- Figure 4: what bounded tests get wrong on 2.2 M random plans.
 
   (a) safety: % of unsafe plans that the bounded test permits, by program length L
       (rows, 4..24 instructions) and horizon H (columns, 4..4096 steps); log colour
@@ -9,7 +9,7 @@
   (c) the horizon a bounded safety test needs: median, 99th and 99.9th percentile of
       the first-violation step vs L (lines with markers); maximum as faint markers.
 
-Inputs (default directory data/, next to this script):
+Inputs (default directory ../reproducibility/):
   sim2_landscape.csv          Simulation 2 counts per (length, horizon)
   sim2_required_horizon.csv   percentiles of the first-violation step per length
   sim4_plateau_breakdown.csv  composition of the confidentiality plateau (caption numbers)
@@ -22,7 +22,7 @@ Outputs (next to this script):
 Every panel title is checked against every row of the data before drawing; the script
 stops with an error if a title would be false.  After saving, a bounding-box overlap
 check of all text (figure-style skill, section 9.1) is run and reported.
-Usage (from figures_v14/):  python build_fig4.py [--data data] [--out .]
+Usage (from figures/):  python build_fig4.py [--data data] [--out .]
 Requires numpy, pandas, matplotlib (tested with matplotlib 3.x).
 """
 import argparse

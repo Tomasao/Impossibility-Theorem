@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate the v14 first-violation table using exact order statistics."""
+"""Regenerate the first-violation table of Simulation 2 using exact order statistics."""
 import argparse
 import csv
 import json
