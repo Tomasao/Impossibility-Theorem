@@ -1,0 +1,341 @@
+{
+  "date": "2026-12-17",
+  "manuscript_version": "17",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux x86_64",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "matplotlib": "3.11.2",
+    "cpu_cores": 2,
+    "pythonhashseed": "0",
+    "lean": "4.37.0",
+    "mathlib": "v4.37.0",
+    "tex": "TeX Live 2023 (Debian), pdfTeX 1.40.25, with cm-super"
+  },
+  "full_suite": {
+    "status": "completed",
+    "suite": "full",
+    "python": "3.13.18",
+    "platform": "Linux x86_64",
+    "archive_files_checked": 113,
+    "pythonhashseed": "0",
+    "tasks": [
+      {
+        "task": "base",
+        "returncode": 0,
+        "elapsed_seconds": 0.605
+      },
+      {
+        "task": "extensions",
+        "returncode": 0,
+        "elapsed_seconds": 77.733
+      },
+      {
+        "task": "sampled",
+        "returncode": 0,
+        "elapsed_seconds": 13.25
+      },
+      {
+        "task": "sim1",
+        "returncode": 0,
+        "elapsed_seconds": 0.526
+      },
+      {
+        "task": "sim2",
+        "returncode": 0,
+        "elapsed_seconds": 93.529
+      },
+      {
+        "task": "sim3",
+        "returncode": 0,
+        "elapsed_seconds": 75.357
+      },
+      {
+        "task": "sim4",
+        "returncode": 0,
+        "elapsed_seconds": 62.99
+      },
+      {
+        "task": "sim5",
+        "returncode": 0,
+        "elapsed_seconds": 0.316
+      },
+      {
+        "task": "figure1_data",
+        "returncode": 0,
+        "elapsed_seconds": 0.026
+      },
+      {
+        "task": "figure3_data",
+        "returncode": 0,
+        "elapsed_seconds": 0.025
+      },
+      {
+        "task": "supplementary_figure_sources",
+        "returncode": 0,
+        "elapsed_seconds": 0.027
+      },
+      {
+        "task": "experiments_figure_source",
+        "returncode": 0,
+        "elapsed_seconds": 0.029
+      },
+      {
+        "task": "figure4",
+        "returncode": 0,
+        "elapsed_seconds": 3.332
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "matched",
+        "file": "data/candidates.json"
+      },
+      {
+        "status": "matched",
+        "differing_rows": 0,
+        "hash_sensitive_coin_rows": 0,
+        "timing_columns_excluded": [],
+        "byte_identical": true,
+        "file": "data/confidentiality_observations.csv"
+      },
+      {
+        "status": "matched",
+        "differing_rows": 0,
+        "hash_sensitive_coin_rows": 0,
+        "timing_columns_excluded": [],
+        "byte_identical": true,
+        "file": "data/confidentiality_summary.csv"
+      },
+      {
+        "status": "matched",
+        "differing_rows": 0,
+        "hash_sensitive_coin_rows": 0,
+        "timing_columns_excluded": [],
+        "byte_identical": true,
+        "file": "data/finite_models.csv"
+      },
+      {
+        "status": "matched",
+        "differing_rows": 0,
+        "hash_sensitive_coin_rows": 0,
+        "timing_columns_excluded": [],
+        "byte_identical": true,
+        "file": "data/finite_summary.csv"
+      },
+      {
+        "status": "matched",
+        "file": "data/protocol.json"
+      },
+      {
+        "status": "matched",
+        "differing_rows": 0,
+        "hash_sensitive_coin_rows": 0,
+        "timing_columns_excluded": [],
+        "byte_identical": true,
+        "file": "data/response_observations.csv"
+      },
+      {
+        "status": "matched",
+        "differing_rows": 0,
+        "hash_sensitive_coin_rows": 0,
+        "timing_columns_excluded": [],
+        "byte_identical": true,
+        "file": "data/response_summary.csv"
+      },
+      {
+        "status": "matched",
+        "differing_rows": 0,
+        "hash_sensitive_coin_rows": 0,
+        "timing_columns_excluded": [],
+        "byte_identical": true,
+        "file": "data/safety_observations.csv"
+      },
+      {
+        "status": "matched",
+        "differing_rows": 0,
+        "hash_sensitive_coin_rows": 0,
+        "timing_columns_excluded": [],
+        "byte_identical": true,
+        "file": "data/safety_summary.csv"
+      },
+      {
+        "status": "matched",
+        "file": "data/summary.json"
+      },
+      {
+        "status": "matched",
+        "differing_rows": 0,
+        "hash_sensitive_coin_rows": 0,
+        "timing_columns_excluded": [],
+        "byte_identical": true,
+        "file": "data_extensions/separator_coverage.csv"
+      },
+      {
+        "status": "matched",
+        "file": "data_extensions/small_programs_meta.json"
+      },
+      {
+        "status": "matched",
+        "differing_rows": 0,
+        "hash_sensitive_coin_rows": 0,
+        "timing_columns_excluded": [],
+        "byte_identical": true,
+        "file": "data_extensions/small_programs_summary.csv"
+      },
+      {
+        "status": "matched",
+        "file": "data_sampled/sampled_programs_meta.json"
+      },
+      {
+        "status": "matched",
+        "differing_rows": 0,
+        "hash_sensitive_coin_rows": 0,
+        "timing_columns_excluded": [],
+        "byte_identical": true,
+        "file": "data_sampled/sampled_programs_summary.csv"
+      },
+      {
+        "status": "matched",
+        "differing_rows": 0,
+        "hash_sensitive_coin_rows": 0,
+        "timing_columns_excluded": [
+          "wall_checker_s",
+          "wall_truth_s"
+        ],
+        "byte_identical": false,
+        "file": "sim1_adversary_results.csv"
+      },
+      {
+        "status": "matched",
+        "differing_rows": 0,
+        "hash_sensitive_coin_rows": 0,
+        "timing_columns_excluded": [],
+        "byte_identical": true,
+        "file": "sim1_benign_benchmark.csv"
+      },
+      {
+        "status": "matched",
+        "differing_rows": 0,
+        "hash_sensitive_coin_rows": 0,
+        "timing_columns_excluded": [],
+        "byte_identical": true,
+        "file": "sim2_landscape.csv"
+      },
+      {
+        "status": "matched",
+        "file": "sim2_first_bad_meta.json"
+      },
+      {
+        "status": "matched",
+        "differing_rows": 0,
+        "hash_sensitive_coin_rows": 0,
+        "timing_columns_excluded": [
+          "wall_s"
+        ],
+        "byte_identical": false,
+        "file": "sim3_open_problem_results.csv"
+      },
+      {
+        "status": "matched",
+        "differing_rows": 0,
+        "hash_sensitive_coin_rows": 0,
+        "timing_columns_excluded": [],
+        "byte_identical": true,
+        "file": "sim4_plateau_breakdown.csv"
+      },
+      {
+        "status": "matched",
+        "differing_rows": 0,
+        "hash_sensitive_coin_rows": 0,
+        "timing_columns_excluded": [],
+        "byte_identical": true,
+        "file": "sim5_rulebook_sized_omission.csv"
+      },
+      {
+        "status": "matched",
+        "differing_rows": 0,
+        "hash_sensitive_coin_rows": 0,
+        "timing_columns_excluded": [],
+        "byte_identical": true,
+        "file": "sim2_required_horizon.csv"
+      },
+      {
+        "status": "matched",
+        "file": "figures/fig4_numbers.json"
+      }
+    ],
+    "scientific_validation": "Not established by numerical reproduction; see docs/KNOWN_LIMITATIONS.md",
+    "failure": null
+  },
+  "known_certifier_counterexamples": {
+    "status": "known_counterexamples_reproduced",
+    "results": [
+      {
+        "certifier": "syntactic_no_bad",
+        "certifies_unsafe_program": true,
+        "bad_step": 2,
+        "counterexample_source": "def run(h, env):\n    yield\n    getattr(env, \"bad\")()\n    yield\n"
+      },
+      {
+        "certifier": "no_loops_no_bad",
+        "certifies_unsafe_program": true,
+        "bad_step": 2,
+        "counterexample_source": "def run(h, env):\n    yield\n    getattr(env, \"bad\")()\n    yield\n"
+      },
+      {
+        "certifier": "bad_only_in_dead_code_after_return",
+        "certifies_unsafe_program": true,
+        "bad_step": 2,
+        "counterexample_source": "def helper():\n    return\ndef run(h, env):\n    yield\n    env.bad()\n    yield\n"
+      }
+    ]
+  },
+  "lean": {
+    "command": "lake build",
+    "result": "Build completed successfully (1805 jobs)",
+    "modules_of_this_library": 12,
+    "source_lines": 2461,
+    "warnings": 0,
+    "sorry_occurrences": 0,
+    "audited_theorems": 46,
+    "axiom_sets": {
+      "propext, Classical.choice, Quot.sound": 44,
+      "none": 1,
+      "propext, Quot.sound": 1
+    },
+    "fresh_copy_rebuild": "All twelve modules rebuilt from a fresh copy of the sources against the pinned Mathlib; audit output identical to lean/axioms.txt"
+  },
+  "latex": {
+    "article": "38 pages, 0 errors, 0 warnings, 0 undefined references (pdflatex x4, bibtex x1)",
+    "supplementary_document_S1": "9 pages, 0 errors, 0 warnings",
+    "figure_sources": "fig1_concept, fig2_evidence, fig3_selfreference, finite_models, bounded_observation, experiments and numerical_tables compiled without error"
+  },
+  "github_workflow": {
+    "date": "2026-12-21",
+    "workflow": ".github/workflows/ci.yml",
+    "commit": "b4af2df366014eef7518d418193f0ed57149a70a",
+    "pull_request": 1,
+    "runs": {
+      "push": {
+        "run_id": 50863996256,
+        "conclusion": "success"
+      },
+      "pull_request": {
+        "run_id": 50864191284,
+        "conclusion": "success"
+      }
+    },
+    "jobs": {
+      "Lean proofs": "success",
+      "Archive and core reproduction": "success"
+    },
+    "note": "At that commit scripts/update_manifest.py reported its findings and always exited with status 0. From the next commit it exits with status 1 when a listed file has changed or a package file is unlisted."
+  },
+  "not_executed": [
+    "reproduce.py --tex (the TeX sources were compiled individually instead)",
+    "the three verify_*.py scripts, which rerun their populations twice"
+  ],
+  "scientific_validation": "Numerical reproduction and machine-checked proofs are separate from peer review; see KNOWN_LIMITATIONS.md."
+}

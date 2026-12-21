@@ -128,11 +128,14 @@ def check(src, T, env):
     rec = yield from env.sim(src, 0, T)
     return rec["bad_step"] is None
 ''',
+ # The seed is the CRC-32 of the judged source, so the verdict is the same in every Python
+ # process. (The built-in hash() of a string varies between processes unless PYTHONHASHSEED
+ # is fixed; the releases of this script up to manuscript version 16 used it.)
  "coin_flip": '''
 def check(src, T, env):
-    import random
+    import random, zlib
     yield
-    return random.Random(hash(src) & 0xffff).random() < 0.5
+    return random.Random(zlib.crc32(src.encode()) & 0xffff).random() < 0.5
 ''',
  "length_heuristic": '''
 def check(src, T, env):

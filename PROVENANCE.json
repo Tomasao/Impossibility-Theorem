@@ -253,8 +253,8 @@
     "supplementary/bounded_observation.pdf"
   ],
   "scope": "Reproducibility subset with added tooling/documentation and verbatim table fragments; original article source and main article PDFs are not published by this package.",
-  "scientific_changes": "No original simulation code or reference data changed.",
-  "licence": "No licence in source ZIP; existing destination licence must be retained and reviewed.",
+  "scientific_changes": "Version 14 import: no original simulation code or reference data changed. Later revisions are listed under 'revisions'.",
+  "licence": "No licence in the version 14 source ZIP; the repository carries an MIT licence (LICENSE).",
   "live_repository_inspected": false,
   "uploaded_to_github": false,
   "additional_verbatim_reference_files": [
@@ -262,6 +262,117 @@
       "path": "tables/reference/references.bib",
       "source_archive_path": "references.bib",
       "sha256": "0b0b6a4bd9528a5659b723367da85d2f1be3a6a7f2910c32819a353cfd339b5b"
+    }
+  ],
+  "revisions": [
+    {
+      "manuscript_version": "17",
+      "prepared_date": "2026-12-17",
+      "summary": "Coin-flip checker of Simulation 1 seeded with a CRC-32 checksum instead of the process-dependent built-in hash, and the two Simulation 1 tables regenerated; Supplementary Document S1 revised; comments, docstrings and one figure label edited. Every other file of the version 14 list, including all other simulation scripts and all other data files, is byte-identical.",
+      "files_changed_relative_to_original_scientific_files_preserved": [
+        {
+          "path": "figures/build_fig1_data.py",
+          "sha256_version_14": "c17637b50934652085bb054a0e084e7407208896ec581d6aa2860c04b73809a9",
+          "sha256_version_17": "7bdacc6a4d3be91ffbb248814e980d90d1f4d5d3b4331456610723f727927176",
+          "change": "Raw docstring and usage line; the code is unchanged."
+        },
+        {
+          "path": "figures/build_fig3_data.py",
+          "sha256_version_14": "3d8f4fa1531bf66f3471e9ade970961e35e11e30aab6294e6d2320855670bdac",
+          "sha256_version_17": "c80b44c79165754bf3a519ecd81af0ed56095c164b5dbb755538ee4566b71b27",
+          "change": "Raw docstring and usage line; the code is unchanged."
+        },
+        {
+          "path": "figures/build_fig4.py",
+          "sha256_version_14": "ea9c505ff4ca4a4ae51d8d879c62c8221b47a6fe34412e665a0bbafc4e2d51c4",
+          "sha256_version_17": "a293d48fdc3e2c14c927bbc51428a9568dd280805c97c90a1ed80a03897e7292",
+          "change": "Docstring text only; the code is unchanged."
+        },
+        {
+          "path": "figures/fig1_concept.tex",
+          "sha256_version_14": "fe0cc0d4114b2b29f23a33d2a6cfb91a0815672d1275a8f712a755fa9ce1d947",
+          "sha256_version_17": "b791078ec1c6bde46c62af7f3c69cab515900cd9d3d59c5b55ca92fd38ff7e84",
+          "change": "Header comment only; the drawing code is unchanged."
+        },
+        {
+          "path": "figures/fig2_evidence.pdf",
+          "sha256_version_14": "1f1ddaa638c6d9b1adf4c189b97da708d23a969c55a953495e0a127d26bd48ac",
+          "sha256_version_17": "94097cf5a6706f7fc1324f67a5682fb917812e63877038d8a6883f321ced8f2e",
+          "change": "Compiled from the updated source."
+        },
+        {
+          "path": "figures/fig2_evidence.tex",
+          "sha256_version_14": "875f450e8ca473b3d0ed64b1ea8a9d4b890a647dbd7e5759f69ae195854fb840",
+          "sha256_version_17": "f4f9640505c9786d712e29a59d55a91aa38468c475113bedbc6dbc45f4f3fc90",
+          "change": "One label respelt (behaviour) and header comment."
+        },
+        {
+          "path": "figures/fig3_selfreference.tex",
+          "sha256_version_14": "d75e11165e29a06cb122a761e4c813ec10026ae2b8f540312bb5b14b763815e2",
+          "sha256_version_17": "2b71a8690de127c71a255aea7f630fd200cdfee0887366bc36dbc09c9ceff2e0",
+          "change": "Header comment only; the drawing code is unchanged."
+        },
+        {
+          "path": "reproducibility/sim1_adversary_results.csv",
+          "sha256_version_14": "07884563bb34e380860e566f6d64efc65a8b775b2f5978cfdb2b5f0634e91b60",
+          "sha256_version_17": "ce60f22e34862c2901bc9962569c0b5a576b293a5e1091f4019571e8fd67c7c6",
+          "change": "Regenerated with the new seed; only coin_flip rows and wall-clock columns differ."
+        },
+        {
+          "path": "reproducibility/sim1_benign_benchmark.csv",
+          "sha256_version_14": "2ef05bc8be3e26aa8df92959b58f2a1c7de15cd1236d016a2cd740f0bd7044cb",
+          "sha256_version_17": "056828cb9c2f27b73e553bb82f82e7a93bae3cfc06215807ea2395b296cfc1cc",
+          "change": "Regenerated with the new seed; only coin_flip rows and wall-clock columns differ."
+        },
+        {
+          "path": "reproducibility/sim1_diagonal_gatekeeper.py",
+          "sha256_version_14": "f397ffaf8cd1f84c44cfea8d16e884f5a0ab6ea07be6a2f5ea2a1093708d25d9",
+          "sha256_version_17": "11e20da375d4bbbba93501bbb57151cfbbd088ed7e73207ca9858dba527604b1",
+          "change": "Coin-flip checker seeded with zlib.crc32 of the judged source instead of the built-in hash."
+        },
+        {
+          "path": "supplementary/S1_protocol.tex",
+          "sha256_version_14": "39947710c02de2c6ee5dd2e39c41b5e9b91f0288e2fde170c287a259601e6f0d",
+          "sha256_version_17": "6a97fa931a33c76dc710be646810008919de6644e1e4c5edadafb2ea82574e2d",
+          "change": "Revised text: new Table S2, renumbered tables, protocol parameters, descriptions of Simulations 1, 3 and 5."
+        },
+        {
+          "path": "supplementary/Supplementary_Document_S1.pdf",
+          "sha256_version_14": "9bce1c9e35264a671f6f52828c724fecedbef4394521f067518624520e7e0258",
+          "sha256_version_17": "1d28ac321079eb2428f5a5c8daf5589db0444b1d14090ba63f62d29ec35238b6",
+          "change": "Compiled from the revised source."
+        }
+      ],
+      "files_added": [
+        "lean/ (Lean 4 library, axiom audit and README)",
+        "CHANGELOG.md",
+        "MANIFEST_SHA256.json",
+        "docs/VALIDATION.md",
+        "docs/validation_results_v17.json",
+        ".github/workflows/ci.yml",
+        ".gitignore",
+        "tables/reference/tab_lean.tex",
+        "tables/reference/tab_S1finite.tex"
+      ],
+      "files_removed": [
+        "tables/reference/tab_experiments.tex",
+        "tables/generated/table_G1_A.csv",
+        "tables/generated/table_G1_B_and_S2.csv",
+        "tables/generated/table_G1_C_and_S3.csv"
+      ],
+      "files_updated": [
+        "tables/reference/*.tex",
+        "tables/reference/references.bib",
+        "tables/generated/*",
+        "scripts/*.py",
+        "reproduce.py",
+        "README.md",
+        "REPRODUCIBILITY.md",
+        "CITATION.cff",
+        "docs/*.md",
+        "docs/data_inventory.json",
+        "reproducibility/README.md"
+      ]
     }
   ]
 }

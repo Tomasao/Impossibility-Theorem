@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce v14 results in build/ while preserving every archived input."""
+"""Reproduce the simulation results in build/ while preserving every archived input."""
 import argparse
 import csv
 import hashlib

@@ -2,7 +2,7 @@
 
 Generated from CSV data. See `docs/RESULTS_MAP.md` for manuscript locations.
 
-## Table G.1A: exhaustive finite models
+## Supplementary Table S2: simple checkable sets on all finite-state models
 
 | States | Models | Norm | Permitted | Admitted | Coverage (percent) | Unsound |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Generated from CSV data. See `docs/RESULTS_MAP.md` for manuscript locations.
 | 5 | 5153632 | confidentiality | 2291712 | 248832 | 10.9 | 0 |
 | 5 | 5153632 | response | 468512 | 468512 | 100.0 | 0 |
 
-## Table G.1B / Supplementary Table S2: all short programs
+## Supplementary Table S3: all short programs
 
 | Norm | H | Permitted | Forbidden | Unresolved | FP | FN | Certified |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ Generated from CSV data. See `docs/RESULTS_MAP.md` for manuscript locations.
 | safety | 1024 | 459683 | 23958 | 0 | 0 | 0 | 474726 |
 | confidentiality | 1024 | 452223 | 30284 | 1134 | 0 | 918 | 205343 |
 
-## Table G.1C / Supplementary Table S3: sampled programs
+## Supplementary Table S4: sampled programs
 
 | L | Norm | H | Permitted | Forbidden | Unresolved | FP | FN | Certified |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -116,7 +116,7 @@ Generated from CSV data. See `docs/RESULTS_MAP.md` for manuscript locations.
 | 12 | safety | 1024 | 49162 | 838 | 0 | 0 | 0 | 49441 |
 | 12 | confidentiality | 1024 | 48420 | 1410 | 170 | 0 | 133 | 7663 |
 
-## Supplementary Table S4: Simulation 2
+## Supplementary Table S5: Simulation 2
 
 | L | Unsafe | S-unres | C-unres | FP8 (percent) | FP16 (percent) | FP32 (percent) | FP64 (percent) | Plateau (percent) | Median | p99 | p999 | Max |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

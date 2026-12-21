@@ -25,7 +25,7 @@ The archived data consist of full finite-model records, observations on designed
 | Extensions A | All 3-, 4-, 5-state graphs: 2,744; 104,976; 5,153,632 | Complete enumeration |
 | Extensions B | 483,641 programs of lengths 1–4; registers 0–1, constants 0–1 | Complete enumeration |
 | Earlier sampled C | 50,000 per length 6, 8, 10, 12 | One `random.Random(20261013)` stream consumed sequentially across lengths |
-| Simulation 1 | 8 checkers × 8 budgets; 5 benign programs per budget/checker | Source-dependent `hash(src)` coin rule; original process hash seed not recorded |
+| Simulation 1 | 8 checkers × 8 budgets; 5 benign programs per budget/checker | Coin rule seeded with the CRC-32 checksum of the judged source (`zlib.crc32`), identical in every process; releases up to manuscript version 16 used `hash(src)` |
 | Simulation 2 | 200,000 per length 4, 6, …, 24 | Separate stream `random.Random(20261020 * 1000 + L)` for each length |
 | Simulation 3 | 3 designed generator programs × 6 horizons | No sampling |
 | Simulation 4 | Regenerates the same population as Simulation 2 | Same per-length stream and instruction options |

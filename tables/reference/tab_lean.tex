@@ -1,0 +1,30 @@
+\begin{table}[!t]
+\centering\small
+\caption{Statements verified in Lean~4. The declarations are in the directory \texttt{lean/} of the repository; \texttt{Audit.lean} prints the axioms on which each depends.}
+\label{tab:lean}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{8.6cm}Y@{}}
+\toprule
+Statement & Lean declarations & Extent\\
+\midrule
+Lemma~\ref{lem:cert} & \lean{checkable\us iff\us re} & Complete\\
+Lemma~\ref{lem:halting} & \lean{halts\us re}, \lean{halts\us not\us computable}, \lean{not\us halts\us not\us re} & Complete (from Mathlib)\\
+Theorem~\ref{thm:asymmetry} & \lean{asymmetry\us of\us confirmation}, \lean{categories\us infinite}, \lean{safety\us rulebooks}, \lean{confidentiality\us response\us rulebooks} & Complete\\
+Proposition~\ref{prop:closuredec} & \lean{exactClosure\us iff\us computable} & Complete\\
+Corollary~\ref{cor:incomplete} & \lean{sound\us pair\us incomplete} & Complete\\
+Lemma~\ref{lem:replay} & \lean{exists\us realize}, \lean{partrec\us obsFn}, \lean{exists\us computable\us code} & In the form used by the proofs\\
+Theorem~\ref{thm:char} & \lean{confirmable\us iff\us patterns}, \lean{upward\us closed}, \lean{exists\us finite\us below}, \lean{checkable\us iff\us patterns} & Complete\\
+Corollary~\ref{cor:silent} & \lean{silent\us side\us not\us re}, \lean{obsInvariant\us not\us computable} & Complete\\
+Corollary~\ref{cor:infinite} & \lean{infinite\us omissions} & Complete\\
+Proposition~\ref{prop:omission} & \lean{omission\us safe}, \lean{omission\us confidential}, \lean{omission\us leaky}, \lean{omission\us responsive}, \lean{omission\us unresponsive} & Existence and membership of $q$; the length bound is excluded\\
+Theorem~\ref{thm:budget}(a) & \lean{safeWithin\us computable}, \lean{responsiveWithin\us computable} & Safety and response\\
+Theorem~\ref{thm:budget}(b) & \lean{budget\us diagonal} & Inference from the behaviour of $d_T$ to~\eqref{eq:budgetbound}\\
+Theorem~\ref{thm:separator} & \lean{total\us admission\us iff}, \lean{partial\us admission\us iff}, \lean{total\us admission\us all\us iff}, \lean{partial\us admission\us all\us iff} & Complete\\
+Proposition~\ref{prop:complement} & \lean{complement\us transfer}, \lean{complement\us transfer\us both} & Complete\\
+Proposition~\ref{thm:abstract} & \lean{abstract\us existence} & Complete\\
+Proposition~\ref{prop:hierarchy} & \lean{unsafe\us sigma1\us complete}, \lean{safe\us pi1\us hard}, \lean{responsive\us pi2\us complete}, \lean{confidential\us pi2\us hard}, \lean{responsive\us reduces\us to\us confidential} & Safety and response; hardness for confidentiality\\
+Proposition~\ref{prop:abstract} & \lean{exists\us preimage\us iff\us homogeneous}, \lean{computable\us of\us abstraction}, \lean{re\us of\us abstraction} & Complete\\
+Proposition~\ref{prop:tagged} & \lean{tagged\us inseparable} & Complete\\
+Proposition~\ref{prop:bounded} & \lean{no\us sound\us horizon}, \lean{no\us sound\us input\us set} & First and third claims, in the formal environment\\
+\bottomrule
+\end{tabularx}
+\end{table}

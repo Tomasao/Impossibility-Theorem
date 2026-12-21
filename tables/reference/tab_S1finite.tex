@@ -1,0 +1,13 @@
+\begin{table}[tbp]\centering\small
+\caption{Simple checkable sets on all deterministic finite-state models with three, four and five states: permitted models that each set admits (admitted / permitted). Safety starts in state $0$, confidentiality compares the runs from states $0$ and $1$, and response checks every starting state. No set admitted a forbidden model. For response the acyclicity test admits every permitted model ($392$, $11{,}664$ and $468{,}512$). Values are those of \texttt{data\_extensions/separator\_coverage.csv}.}
+\label{tab:S1finite}
+\begin{tabular}{rrrr}
+\toprule
+States & Models & Safety: admitted / permitted & Confidentiality: admitted / permitted\\
+\midrule
+3 & 2,744 & 1,331 / 1,850 (71.9\%) & 512 / 1,452 (35.3\%)\\
+4 & 104,976 & 38,416 / 65,448 (58.7\%) & 10,000 / 50,480 (19.8\%)\\
+5 & 5,153,632 & 1,419,857 / 3,001,112 (47.3\%) & 248,832 / 2,291,712 (10.9\%)\\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""build_fig1_data.py -- write the bounded-test marks of Figure 1(c) into fig1_concept.tex.
+r"""build_fig1_data.py -- write the bounded-test marks of Figure 1(c) into fig1_concept.tex.
 
 Reads the Goldbach-search rows of Simulation 3 (sim3_open_problem_results.csv) and
 replaces the block between the AUTO-GENERATED markers in fig1_concept.tex with one
 \GoldbachTest{k}{verdict} line per tested horizon H = 10^k.  No value is typed by hand.
 
-Usage (from figures_v14/):
+Usage (from figures/):
     python build_fig1_data.py
     python build_fig1_data.py --csv data/sim3_open_problem_results.csv --tex fig1_concept.tex
 Standard library only.  The script is idempotent: re-running it rewrites the same block.
