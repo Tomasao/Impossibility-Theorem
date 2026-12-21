@@ -52,9 +52,19 @@ Further checks:
 | `reproducibility/figures/finite_models.tex`, `bounded_observation.tex`, `experiments.tex` | Regenerated identically by the scripts and compiled without error |
 | `tables/generated/numerical_tables.tex` | Compiled without error (6 pages) |
 
+### Workflow on GitHub (21 December 2026)
+
+The workflow `.github/workflows/ci.yml` ran on GitHub for the first time on commit `b4af2df` of pull request #1, once for the push and once for the pull request. Every step of both runs succeeded.
+
+| Job | Steps | Outcome |
+| --- | --- | --- |
+| Lean proofs | Mathlib cache; `lake build`; axiom audit compared with `lean/axioms.txt` | Succeeded |
+| Archive and core reproduction | `archive` and `core` suites; `scripts/check_known_limitations.py`; manifest check | Succeeded |
+
+At that commit the manifest check reported its findings and always exited with status 0, as a review of the pull request pointed out. From the next commit, `scripts/update_manifest.py` exits with status 1 when a listed file has changed or a package file is unlisted, so that the last step of the second job fails in those cases.
+
 ### Checks left to the maintainer
 
-- The GitHub Actions workflow `.github/workflows/ci.yml` was written for this release and has still to run on GitHub.
 - `reproduce.py --tex` was replaced here by compiling each TeX source separately; the option itself was exercised in October 2026 only.
 - The scripts `verify_reproduction.py`, `verify_extensions.py` and `verify_sampled.py`, which rerun their populations twice, were last run in October 2026.
 - `requirements-figures.txt` pins the plotting versions tested in October 2026 (NumPy 2.0.2, pandas 2.3.3, Matplotlib 3.9.4). The newer versions listed above gave the same numerical metadata for Figure 4.

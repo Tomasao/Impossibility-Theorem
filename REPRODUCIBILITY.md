@@ -21,7 +21,7 @@ No external data, network service or API key is needed during execution once dep
 | Add `--plots` | Regenerate Figure 4 PDF/PNG and its numerical metadata |
 | Add `--tex` | Compile six TeX figure sources, numerical tables and Supplementary Document S1 |
 | `python3 scripts/check_known_limitations.py` | Reproduce concrete counterexamples to three archived Simulation 5 certifiers |
-| `python3 scripts/update_manifest.py` | Report package files whose bytes differ from `MANIFEST_SHA256.json` (`--write` and `--init` update it) |
+| `python3 scripts/update_manifest.py` | Report package files whose bytes differ from `MANIFEST_SHA256.json` and files that it leaves unlisted, with exit status 1 if there are any (`--write` and `--init` update it) |
 
 `--output build/another-run` selects another generated-output directory. The driver copies the original sources/data to a working directory before execution, so hard-coded output paths in archived scripts cannot overwrite repository inputs. Rerunning with the same output path refreshes that generated workspace.
 
@@ -41,7 +41,7 @@ Figure 2 is conceptual and has no simulation input. Its original TikZ source is 
 
 ## Reproduction criteria
 
-1. **Archive integrity:** `MANIFEST_SHA256.json` checks the bytes of each delivered input, including source and documentation. Extra repository files such as an existing licence are allowed. Deliberate edits require a new manifest/version; mismatches are not silently ignored.
+1. **Archive integrity:** `MANIFEST_SHA256.json` checks the bytes of each delivered input, including source and documentation. The driver accepts extra repository files, such as an existing licence, that the manifest leaves unlisted; `scripts/update_manifest.py` reports them and exits with status 1, and the workflow on GitHub runs it so that the manifest stays complete (`--init` adds new files). Deliberate edits require a new manifest/version; mismatches are not silently ignored.
 2. **Core/extension/sampled data:** scientific CSV/JSON bytes are compared. Core `runtime.json` and its environment-dependent checksum manifest are excluded from scientific-output comparisons.
 3. **Simulation 1:** compare non-timing fields. Since version 17 the `coin_flip` checker is seeded with a CRC-32 checksum of the judged source, so its rows match in every process. The driver keeps the category `documented_difference` for comparisons against archives produced with the earlier `hash()` seed.
 4. **Simulation 3:** compare all scientific fields, excluding measured wall-clock seconds. A match says the archived computation was reproduced; it does not resolve the Collatz interpretation issue.

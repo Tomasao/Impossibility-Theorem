@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Review, update or rebuild the SHA-256 manifest of the package (MANIFEST_SHA256.json).
 
-  python3 scripts/update_manifest.py            report the listed files whose bytes changed
+  python3 scripts/update_manifest.py            report changed and unlisted files; exit status 1 if any
   python3 scripts/update_manifest.py --write    record the current hashes of the listed files
   python3 scripts/update_manifest.py --init     rebuild the list from the files present and write it
 
 The manifest lists every file of the package except itself, hidden files, version-control
 data, build products and caches. `reproduce.py` checks it before any computation.
+
+Without an option the script changes nothing. It exits with status 1 when a listed file has
+changed or a package file is unlisted, so that it can serve as a completeness check.
 """
 import argparse
 import hashlib
@@ -63,7 +66,8 @@ def main():
     if args.write:
         path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         print('Updated the hashes of the listed files. PROVENANCE.json is left as it is.')
-    return 0
+        return 0
+    return 1 if changes or unlisted else 0
 
 
 if __name__ == '__main__':
